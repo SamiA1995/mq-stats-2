@@ -22,6 +22,7 @@ public class JsonResult {
 			result = result.substring(0, result.length()-1);
 		}
 		result += "]";
+		System.out.println(result);
 		return result;
 	}
 	
