@@ -158,3 +158,62 @@ td {
 .alt_row {
     background-color: #f7f7f7;
 }
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+#alternate_a {
+    text-decoration: none;
+    color: black;
+}
+
+#mqed_search {
+    width: 100%;
+    margin-top: 55px;
+    top: 1;
+    height: 400px;
+    background-color: #edf5ff;
+    padding-top: 30px;
+}
+
+#mqed_search_2 {
+    width: 100%;
+    top: 1;
+    height: 400px;
+    background-color: #edf5ff;
+    padding-top: 20px;
+}
+
+#mq_search_panel {
+    background-color: white;
+    width: 25%;
+    float: left;
+    margin-left: 5%;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    padding-bottom: 20px;
+}
+
+#page_information_mini {
+    background-image: linear-gradient(to right, #5761b2, #1FC5A8);
+    height: 26px;
+    width: 100%;
+    padding-top: 2px;
+}
+
+#page_information_mini_heading {
+    display: inline;
+    padding-left: 40px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.2px;
+}
+
+#page_information_mini_list {
+    padding-left: 38px; 
+    padding-top: 5px;
+}
