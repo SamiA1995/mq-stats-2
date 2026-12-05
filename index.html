@@ -5,67 +5,84 @@
         <link rel="stylesheet" href="input.css">
     </head>
     <body>
-        <div id = "navigation">
-            <li class = "navigation_item">Alerts</li>
-            <li class = "navigation_item">Dashboard</li>
-            <li class = "navigation_item">MQ Stats</li>
-            <li class = "navigation_item">MQED</li>
-        </div>
         
         <div id = "page_information">
-            <p id = "page_information_text">Search for MQ objects</p>
-        </div>
-
-        <div id="search">
-            <div id = "column_1">
-                <div class="coolinput">
-                    <label for="input" class="text">Object name:</label>
-                    <input type="text" id="object" placeholder="e.g. BT.CL.TEST.01" class="input">
-                </div>
-                <div class="coolinput">
-                    <label for="input" class="text">Queue manager:</label>
-                    <input type="text" id="queue_manager" placeholder="e.g. BT.QM.EMBC03D1" name="input" class="input">
-                </div>
-                <div class="coolinput">
-                    <label for="input" class="text">Object type:</label>
-                    <input type="text" id="object_type" placeholder="e.g. QLOCAL" name="input" class="input">
-                </div>
+            <div id = page_information_content>
+                <p id = "page_information_text_heading">MQED</p>
+                <p id = "page_information_text">/ object search</p>
             </div>
-            <div id = "column_2">
-                <div class="coolinput">
-                    <label for="input" class="text">Hostname:</label>
-                    <input type="text" id="host" placeholder="e.g. blp02752086" name="input" class="input">
-                </div>
-                <div class="coolinput">
-                    <label for="input" class="text">Location:</label>
-                    <input type="text" id="host_location" placeholder="e.g. Reigate" name="input" class="input">
-                </div>
-                <div class="coolinput">
-                    <label for="input" class="text">Platform:</label>
-                    <input type="text" id="platform" placeholder="e.g. EMB EC" name="input" class="input">
-                </div>
-            </div>
-            <div id = "column_2">
-                <div class="coolinput">
-                    <label for="input" class="text">Application:</label></label>
-                    <input type="text" id="application" placeholder="e.g. Flowmanage" name="input" class="input">
-                </div>
-                <div class="coolinput">
-                    <label for="input" class="text">APP ID:</label>
-                    <input type="text" id="app_id" placeholder="e.g. APP02752" name="input" class="input">
-                </div>
-                <div class="coolinput">
-                    <label for="input" class="text">Environment:</label>
-                    <input type="text" id="environment" placeholder="e.g. Production" name="input" class="input">
-                </div>
-            </div>
-            <div id = "column_2">
-                <button class="arc-btn-retro" id="search_button">
-                    Search
-                </button>
+            <div id = "navigation_content">
+                <li class = "navigation_item">Dashboard</li>
+                <li class = "navigation_item">MQ Stats</li>
+                <li class = "navigation_item">MQED</li>
             </div>
         </div>
 
+        <div id = "search">
+            <div id = "search_panel">
+                <div id = "row_1">
+                    <div id = "row_1_column_1">
+                        <div class="coolinput">
+                            <label for="input" class="text">Object name:</label>
+                            <input type="text" id="object" placeholder="e.g. BT.CL.TEST.01" class="input">
+                        </div>
+                    </div>
+                    <div id = "row_1_column_2">
+                        <button class="arc-btn-retro" id="search_button">
+                            Search
+                        </button>
+                    </div>
+                </div>
+                <div id = "column_1">
+                    <div class="coolinput">
+                        <label for="input" class="text">Object type:</label>
+                        <input type="text" id="object_type" placeholder="e.g. QLOCAL" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Queue manager:</label>
+                        <input type="text" id="queue_manager" placeholder="e.g. BT.QM.EMBC03D1" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Hostname:</label>
+                        <input type="text" id="host" placeholder="e.g. blp02752086" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Location:</label>
+                        <input type="text" id="host_location" placeholder="e.g. Reigate" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Platform:</label>
+                        <input type="text" id="platform" placeholder="e.g. EMB EC" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Application:</label></label>
+                        <input type="text" id="application" placeholder="e.g. Flowmanage" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">APP ID:</label>
+                        <input type="text" id="app_id" placeholder="e.g. APP02752" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Environment:</label>
+                        <input type="text" id="environment" placeholder="e.g. Production" name="input" class="input">
+                    </div>
+                </div>
+            </div>
+        </div>
         <div id = "main_content">
             <div id = "table_panel">
                 <table id = "results_table">
@@ -80,114 +97,6 @@
                     <th id = "border-top-right-radius">APP ID</th>
                 </table>
             </div>
-            <!--<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-            <script type="text/javascript">
-                google.charts.load("current", {packages:['corechart']});
-                google.charts.setOnLoadCallback(drawChart);
-                google.charts.setOnLoadCallback(drawChart2);
-                google.charts.setOnLoadCallback(drawChart3);
-
-                function drawChart() {
-                    var data = google.visualization.arrayToDataTable([
-                        ["Day", "Messages", { role: "style" } ],
-                        ["29th September", 8.94, "silver"],
-                        ["30th September", 10.49, "silver"],
-                        ["1st October", 19.30, "gold"],
-                        ["2nd October", 21.45, "gold"],
-                        ["3rd October", 21.45, "gold"],
-                        ["4th October", 21.45, "gold"],
-                        ["5th October", 21.45, "gold"],
-                        ["6th October", 21.45, "gold"]
-                    ]);
-
-                    var view = new google.visualization.DataView(data);
-                    view.setColumns([0, 1,
-                                    { calc: "stringify",
-                                        sourceColumn: 1,
-                                        type: "string",
-                                        role: "annotation" },
-                                    2]);
-
-                    var options = {
-                        title: "Total number of messages per day - All 64 MQ test servers",
-                        width: 800,
-                        height: 400,
-                        bar: {groupWidth: "95%"},
-                        legend: { position: "none" },
-                    };
-                    var chart = new google.visualization.ColumnChart(document.getElementById("columnchart_values"));
-                    chart.draw(view, options);
-                }
-
-                function drawChart2() {
-                    var data2 = google.visualization.arrayToDataTable([
-                        ["Day", "Messages", { role: "style" } ],
-                        ["29th September", 8.94, "silver"],
-                        ["30th September", 10.49, "silver"],
-                        ["1st October", 19.30, "gold"],
-                        ["2nd October", 21.45, "gold"],
-                        ["3rd October", 21.45, "gold"],
-                        ["4th October", 21.45, "gold"],
-                        ["5th October", 21.45, "gold"],
-                        ["6th October", 21.45, "gold"]
-                    ]);
-
-                    var view2 = new google.visualization.DataView(data2);
-                    view2.setColumns([0, 1,
-                                    { calc: "stringify",
-                                        sourceColumn: 1,
-                                        type: "string",
-                                        role: "annotation" },
-                                    2]);
-
-                    var options2 = {
-                        title: "Total number of messages per day - All 64 MQ test servers",
-                        width: 800,
-                        height: 400,
-                        bar: {groupWidth: "95%"},
-                        legend: { position: "none" },
-                    };
-                    var chart2 = new google.visualization.ColumnChart(document.getElementById("columnchart_values_2"));
-                    chart2.draw(view2, options2);
-                }
-
-                function drawChart3() {
-                    var data3 = google.visualization.arrayToDataTable([
-                        ["Day", "Messages", { role: "style" } ],
-                        ["29th September", 8.94, "silver"],
-                        ["30th September", 10.49, "silver"],
-                        ["1st October", 19.30, "gold"],
-                        ["2nd October", 21.45, "gold"],
-                        ["3rd October", 21.45, "gold"],
-                        ["4th October", 21.45, "gold"],
-                        ["5th October", 21.45, "gold"],
-                        ["6th October", 21.45, "gold"]
-                    ]);
-
-                    var view3 = new google.visualization.DataView(data3);
-                    view3.setColumns([0, 1,
-                                    { calc: "stringify",
-                                        sourceColumn: 1,
-                                        type: "string",
-                                        role: "annotation" },
-                                    2]);
-
-                    var options3 = {
-                        title: "Total number of messages per day - All 64 MQ test servers",
-                        width: 800,
-                        height: 400,
-                        bar: {groupWidth: "95%"},
-                        legend: { position: "none" },
-                    };
-                    var chart3 = new google.visualization.PieChart(document.getElementById("columnchart_values_3"));
-                    chart3.draw(view3, options3);
-                }
-            </script>
-            <div id="columnchart_values" style="width: 900px; height: 300px;"></div>
-            <br /><br /><br /><br /><br />
-            <div id="columnchart_values_2" style="width: 900px; height: 300px;"></div>
-            <br /><br /><br /><br /><br />
-            <div id="columnchart_values_3" style="width: 900px; height: 300px;"></div>-->
         </div>
     </body>
     <script src="search.js"></script>
