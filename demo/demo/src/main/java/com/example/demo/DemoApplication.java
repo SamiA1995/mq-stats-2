@@ -43,6 +43,24 @@ public class DemoApplication {
 		return object_search_results;
     }
     
+    @GetMapping("/hostSearch")
+    public String objectSearch(@RequestParam(value = "host", defaultValue = "") String host,
+							@RequestParam(value = "host_location", defaultValue = "") String host_location,
+							@RequestParam(value = "platform", defaultValue = "") String platform,
+							@RequestParam(value = "host_ip", defaultValue = "") String host_ip,
+							@RequestParam(value = "environment", defaultValue = "") String environment) throws SQLException {
+    	String[] host_search_params = new String[5];
+    	host_search_params[0] = host;
+    	host_search_params[1] = host_location;
+    	host_search_params[2] = platform;
+    	host_search_params[3] = host_ip;
+    	host_search_params[4] = environment;
+    	
+    	String host_search_results = ViewHostSearch.hostSearch(host_search_params);
+		
+		return host_search_results;
+    }
+    
     @GetMapping("/objectSearchOld")
     public String objectSearchOld(@RequestParam(value = "object", defaultValue = "") String object, 
 							@RequestParam(value = "queue_manager", defaultValue = "") String queue_manager,

@@ -26,6 +26,28 @@ public class JsonResult {
 		return result;
 	}
 	
+	public static String createHostJsonResult(String[][] host_search_results) {
+		String result = "[";
+		for(int i = 0; i < host_search_results.length; i++) {
+			if(host_search_results[i][0] == "skip") {
+				continue;
+			}
+			result += "{\"host\":\"" + host_search_results[i][0] + "\"";
+			result += ", \"host_ip\":\"" + host_search_results[i][1] + "\"";
+			result += ", \"number_queue_manager\":\"" + host_search_results[i][2] + "\"";
+			result += ", \"environment\":\"" + host_search_results[i][3] + "\"";
+			result += ", \"platform\":\"" + host_search_results[i][4] + "\"";
+			result += ", \"location\":\"" + host_search_results[i][5] + "\"";
+			result += "},";
+		}
+		if(result.length() > 1) {
+			result = result.substring(0, result.length()-1);
+		}
+		result += "]";
+		System.out.println(result);
+		return result;
+	}
+	
 	public static String cleanJson(String result) {
 		if(result.length() == 0) {
 			result = "[]";
