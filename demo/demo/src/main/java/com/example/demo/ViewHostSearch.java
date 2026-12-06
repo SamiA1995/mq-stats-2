@@ -35,7 +35,7 @@ public class ViewHostSearch {
 		}
 		if(!host_search_params[3].equals("")) {
 			sql_select = addAndClause(first_param, sql_select);
-			sql_select += "host_ip = '" + host_search_params[3] + "'";
+			sql_select += "ip_address = '" + host_search_params[3] + "'";
 			first_param = false;
 		}
 		if(!host_search_params[4].equals("")) {

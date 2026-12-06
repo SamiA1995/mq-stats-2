@@ -1,0 +1,76 @@
+<html>
+    <head>
+        <title>MQED</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="input.css">
+    </head>
+    <body>
+        
+        <div id = "page_information">
+            <div id = page_information_content>
+                <p id = "page_information_text_heading">MQED</p>
+                <p id = "page_information_text">/ queue manager search</p>
+            </div>
+            <div id = "navigation_content">
+                <li class = "navigation_item">Dashboard</li>
+                <li class = "navigation_item">MQ Stats</li>
+                <li class = "navigation_item"><a href="mqed.html">MQED</a></li>
+            </div>
+        </div>
+
+        <div id = "search">
+            <div id = "search_panel">
+                <div id = "row_1">
+                    <div id = "row_1_column_1">
+                        <div class="coolinput">
+                            <label for="input" class="text">Queue manager:</label>
+                            <input type="text" id="queue_manager" placeholder="e.g. BT.QM.EMBM06D1" class="input">
+                        </div>
+                    </div>
+                    <div id = "row_1_column_2">
+                        <button class="arc-btn-retro" id="search_button">
+                            Search
+                        </button>
+                    </div>
+                </div>
+                <div id = "column_1">
+                    <div class="coolinput">
+                        <label for="input" class="text">Hostname:</label>
+                        <input type="text" id="host_name" placeholder="e.g. 10.54.204.92" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Location:</label>
+                        <input type="text" id="host_location" placeholder="e.g. Reigate" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Environment:</label>
+                        <input type="text" id="environment" placeholder="e.g. PDN" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Platform:</label>
+                        <input type="text" id="platform" placeholder="e.g. EMB EC" name="input" class="input">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id = "main_content">
+            <div id = "table_panel">
+                <table id = "results_table">
+                    <th class = "first_column">Queue manager</th>
+                    <th>Hostname</th>
+                    <th>Location</th>
+                    <th>Environment</th>
+                    <th id = "border-top-right-radius">Platform</th>
+                </table>
+            </div>
+        </div>
+    </body>
+    <script src="queue_manager_search.js"></script>
+    <script src="jquery.js"></script>
+</html>

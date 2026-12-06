@@ -22,7 +22,6 @@ public class JsonResult {
 			result = result.substring(0, result.length()-1);
 		}
 		result += "]";
-		System.out.println(result);
 		return result;
 	}
 	
@@ -33,7 +32,7 @@ public class JsonResult {
 				continue;
 			}
 			result += "{\"host\":\"" + host_search_results[i][0] + "\"";
-			result += ", \"host_ip\":\"" + host_search_results[i][1] + "\"";
+			result += ", \"ip_address\":\"" + host_search_results[i][1] + "\"";
 			result += ", \"number_queue_manager\":\"" + host_search_results[i][2] + "\"";
 			result += ", \"environment\":\"" + host_search_results[i][3] + "\"";
 			result += ", \"platform\":\"" + host_search_results[i][4] + "\"";
@@ -44,7 +43,26 @@ public class JsonResult {
 			result = result.substring(0, result.length()-1);
 		}
 		result += "]";
-		System.out.println(result);
+		return result;
+	}
+	
+	public static String createQueueManagerJsonResult(String[][] queue_manager_search_results) {
+		String result = "[";
+		for(int i = 0; i < queue_manager_search_results.length; i++) {
+			if(queue_manager_search_results[i][0] == "skip") {
+				continue;
+			}
+			result += "{\"queue_manager\":\"" + queue_manager_search_results[i][0] + "\"";
+			result += ", \"host_name\":\"" + queue_manager_search_results[i][1] + "\"";
+			result += ", \"host_location\":\"" + queue_manager_search_results[i][2] + "\"";
+			result += ", \"environment\":\"" + queue_manager_search_results[i][3] + "\"";
+			result += ", \"platform\":\"" + queue_manager_search_results[i][4] + "\"";
+			result += "},";
+		}
+		if(result.length() > 1) {
+			result = result.substring(0, result.length()-1);
+		}
+		result += "]";
 		return result;
 	}
 	

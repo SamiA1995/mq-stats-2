@@ -71,6 +71,28 @@ public class PostgresqlConnector {
 		return result_list;
 	}
 	
+	public static ArrayList<String> runQueueManagerSearchSelectQueries(ArrayList<String> queries) throws SQLException {
+		String url = "jdbc:postgresql://localhost:5432/mqed";
+		Properties props = new Properties();
+		props.setProperty("user", "postgres");
+		props.setProperty("password", "password");
+		Connection conn = DriverManager.getConnection(url, props);
+		ArrayList<String> result_list = new ArrayList();
+		Statement st = conn.createStatement();
+		for(int i = 0; i < queries.size(); i++) {
+			ResultSet rs = st.executeQuery(queries.get(i));
+			while(rs.next()) {
+				String result = "";
+				result += rs.getString(1) + "," + rs.getString(2) + "," + rs.getString(3) + "," + rs.getString(4) + "," + rs.getString(5);
+				result_list.add(result);
+			}
+			rs.close();
+		}
+		st.close();
+		conn.close();
+		return result_list;
+	}
+	
 	public static void runUpdateQueries(ArrayList<String> queries) throws SQLException {
 		String url = "jdbc:postgresql://localhost:5432/mqed";
 		Properties props = new Properties();

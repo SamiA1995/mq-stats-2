@@ -1,5 +1,5 @@
 var host = document.getElementById('host');
-var host_location = document.getElementById('host_ip');
+var ip_address = document.getElementById('ip_address');
 var host_location = document.getElementById('host_location');
 var platform = document.getElementById('platform');
 var environment = document.getElementById('environment');
@@ -9,12 +9,12 @@ var results_table = document.getElementById('results_table');
 var alt_row = false;
 
 function getResults(e) {
-    $.getJSON( "http://localhost:8080/hostSearch", { host: host.value, host_location: host_location.value, platform: platform.value, host_ip: host_ip.value,
+    $.getJSON( "http://localhost:8080/hostSearch", { host: host.value, host_location: host_location.value, platform: platform.value, ip_address: ip_address.value,
         environment: environment.value } )
     .done(function( json ) {
         clearTable();
         for(var i = 0; i < json.length; i++) {
-            displayResults(json[i].host, json[i].host_ip, json[i].number_queue_manager, json[i].environment, json[i].platform,
+            displayResults(json[i].host, json[i].ip_address, json[i].number_queue_manager, json[i].environment, json[i].platform,
             json[i].location
             );
         }
@@ -25,7 +25,7 @@ function getResults(e) {
     });
 }
 
-function displayResults(host, host_ip, number_queue_manager, environment, platform, location) {
+function displayResults(host, ip_address, number_queue_manager, environment, platform, location) {
     var tr = document.createElement('tr');
 
     var td = document.createElement('td');
@@ -34,7 +34,7 @@ function displayResults(host, host_ip, number_queue_manager, environment, platfo
     tr.appendChild(td);
 
     var td2 = document.createElement('td');
-    var td_text2 = document.createTextNode(host_ip);
+    var td_text2 = document.createTextNode(ip_address);
     td2.appendChild(td_text2);
     tr.appendChild(td2);
 

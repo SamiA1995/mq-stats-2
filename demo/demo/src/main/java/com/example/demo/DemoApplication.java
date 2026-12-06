@@ -47,18 +47,36 @@ public class DemoApplication {
     public String objectSearch(@RequestParam(value = "host", defaultValue = "") String host,
 							@RequestParam(value = "host_location", defaultValue = "") String host_location,
 							@RequestParam(value = "platform", defaultValue = "") String platform,
-							@RequestParam(value = "host_ip", defaultValue = "") String host_ip,
+							@RequestParam(value = "ip_address", defaultValue = "") String ip_address,
 							@RequestParam(value = "environment", defaultValue = "") String environment) throws SQLException {
     	String[] host_search_params = new String[5];
     	host_search_params[0] = host;
     	host_search_params[1] = host_location;
     	host_search_params[2] = platform;
-    	host_search_params[3] = host_ip;
+    	host_search_params[3] = ip_address;
     	host_search_params[4] = environment;
     	
     	String host_search_results = ViewHostSearch.hostSearch(host_search_params);
 		
 		return host_search_results;
+    }
+    
+    @GetMapping("/queueManagerSearch")
+    public String queueManagerSearch(@RequestParam(value = "queue_manager", defaultValue = "") String queue_manager,
+							@RequestParam(value = "host_name", defaultValue = "") String host_name,
+							@RequestParam(value = "host_location", defaultValue = "") String host_location,
+							@RequestParam(value = "environment", defaultValue = "") String environment,
+							@RequestParam(value = "platform", defaultValue = "") String platform) throws SQLException {
+    	String[] queue_manager_search_params = new String[5];
+    	queue_manager_search_params[0] = queue_manager;
+    	queue_manager_search_params[1] = host_name;
+    	queue_manager_search_params[2] = host_location;
+    	queue_manager_search_params[3] = environment;
+    	queue_manager_search_params[4] = platform;
+    	
+    	String queue_manager_search_results = ViewQueueManagerSearch.queueManagerSearch(queue_manager_search_params);
+		
+		return queue_manager_search_results;
     }
     
     @GetMapping("/objectSearchOld")
