@@ -78,7 +78,7 @@ public class ViewObjectSearch {
 		ArrayList<String> object_search_query = new ArrayList();
 		object_search_query.add(sql_select);
 		ArrayList<String> object_search_result_arraylist = PostgresqlConnector.runObjectSearchSelectQueries(object_search_query);
-		String[][] object_search_results = new String[object_search_result_arraylist.size()][9];
+		String[][] object_search_results = new String[object_search_result_arraylist.size()][10];
 		for(int i = 0; i < object_search_result_arraylist.size(); i++) {
 			String[] split_result = object_search_result_arraylist.get(i).split(",");
 			object_search_results[i][0] = split_result[1];
@@ -90,6 +90,7 @@ public class ViewObjectSearch {
 			object_search_results[i][6] = split_result[7];
 			object_search_results[i][7] = split_result[8];
 			object_search_results[i][8] = split_result[0];
+			object_search_results[i][9] = split_result[9];
 		}
 		return object_search_results;
 	}

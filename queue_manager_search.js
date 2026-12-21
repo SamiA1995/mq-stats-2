@@ -14,7 +14,9 @@ function getResults(e) {
     .done(function( json ) {
         clearTable();
         for(var i = 0; i < json.length; i++) {
-            displayResults(json[i].queue_manager, json[i].host_name, json[i].host_location, json[i].environment, json[i].platform
+            displayResults(json[i].queue_manager, json[i].host_name, json[i].host_location, json[i].environment, json[i].platform, json[i].ip_address
+            );
+            stringToCSV(json[i].queue_manager, json[i].host_name, json[i].host_location, json[i].environment, json[i].platform
             );
         }
     })
@@ -24,17 +26,27 @@ function getResults(e) {
     });
 }
 
-function displayResults(queue_manager, host_name, host_location, environment, platform) {
+function displayResults(queue_manager, host_name, host_location, environment, platform, ip_address) {
     var tr = document.createElement('tr');
 
     var td = document.createElement('td');
-    var td_text = document.createTextNode(queue_manager);
-    td.appendChild(td_text);
+    var a2 = document.createElement('a');
+    var a2_text = document.createTextNode(queue_manager);
+    a2.setAttribute("href", "http://" + ip_address + ":51450/MQ/" + queue_manager);
+    a2.setAttribute("target", "_blank");
+    a2.setAttribute("id", "td_link");
+    a2.appendChild(a2_text);
+    td.appendChild(a2);
     tr.appendChild(td);
 
     var td2 = document.createElement('td');
-    var td_text2 = document.createTextNode(host_name);
-    td2.appendChild(td_text2);
+    var a = document.createElement('a');
+    var a_text = document.createTextNode(host_name);
+    a.setAttribute("href", "http://" + ip_address + ":51450");
+    a.setAttribute("target", "_blank");
+    a.setAttribute("id", "td_link");
+    a.appendChild(a_text);
+    td2.appendChild(a);
     tr.appendChild(td2);
 
     var td3 = document.createElement('td');
@@ -71,3 +83,31 @@ function clearTable() {
         results_table.removeChild(table_row);
     }
 }
+
+var csv_data = "Queue Manager,Host,Location,Environment,Platform" + "\n";
+function stringToCSV(queue_manager, host, host_location, environment, platform) {
+    csv_data += queue_manager + "," 
+    + host + "," 
+    + host_location + "," 
+    + environment + "," 
+    + platform + "\n";
+}
+
+function downloadCSV() {
+    const a = document.createElement('a');
+    const myBlob = new Blob([csv_data], {type: "text/csv"});
+    const url = window.URL.createObjectURL(myBlob);
+    a.href = url;
+    a.download = 'results.csv';
+
+    a.style.display = "none";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    window.URL.revokeObjectURL(url);
+    csv_data = "Object Type,Object,Target,Queue Manager,Host,Location,Platform,Environment,Application,APP ID" + "\n";
+}
+
+csv_button.addEventListener('click', function(e) {
+    downloadCSV(e);
+}, false);

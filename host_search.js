@@ -4,6 +4,7 @@ var host_location = document.getElementById('host_location');
 var platform = document.getElementById('platform');
 var environment = document.getElementById('environment');
 var search_button = document.getElementById('search_button');
+var csv_button = document.getElementById('csv_button');
 
 var results_table = document.getElementById('results_table');
 var alt_row = false;
@@ -15,6 +16,9 @@ function getResults(e) {
         clearTable();
         for(var i = 0; i < json.length; i++) {
             displayResults(json[i].host, json[i].ip_address, json[i].number_queue_manager, json[i].environment, json[i].platform,
+            json[i].location
+            );
+            stringToCSV(json[i].host, json[i].ip_address, json[i].number_queue_manager, json[i].environment, json[i].platform,
             json[i].location
             );
         }
@@ -29,8 +33,13 @@ function displayResults(host, ip_address, number_queue_manager, environment, pla
     var tr = document.createElement('tr');
 
     var td = document.createElement('td');
-    var td_text = document.createTextNode(host);
-    td.appendChild(td_text);
+    var a = document.createElement('a');
+    var a_text = document.createTextNode(host);
+    a.setAttribute("href", "http://" + ip_address + ":51450");
+    a.setAttribute("target", "_blank");
+    a.setAttribute("id", "td_link");
+    a.appendChild(a_text);
+    td.appendChild(a);
     tr.appendChild(td);
 
     var td2 = document.createElement('td');
@@ -77,3 +86,32 @@ function clearTable() {
         results_table.removeChild(table_row);
     }
 }
+
+var csv_data = "Host,IP Address,No. Queue Manager,Environment,Platform,Location" + "\n";
+function stringToCSV(host, ip_address, number_queue_manager, environment, platform, location) {
+    csv_data += host + "," 
+    + ip_address + "," 
+    + number_queue_manager + "," 
+    + environment + "," 
+    + platform + "," 
+    + location + "\n";
+}
+
+function downloadCSV() {
+    const a = document.createElement('a');
+    const myBlob = new Blob([csv_data], {type: "text/csv"});
+    const url = window.URL.createObjectURL(myBlob);
+    a.href = url;
+    a.download = 'results.csv';
+
+    a.style.display = "none";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    window.URL.revokeObjectURL(url);
+    csv_data = "Object Type,Object,Target,Queue Manager,Host,Location,Platform,Environment,Application,APP ID" + "\n";
+}
+
+csv_button.addEventListener('click', function(e) {
+    downloadCSV(e);
+}, false);

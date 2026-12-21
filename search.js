@@ -8,6 +8,7 @@ var application = document.getElementById('application');
 var app_id = document.getElementById('app_id');
 var object_type = document.getElementById('object_type');
 var search_button = document.getElementById('search_button');
+var csv_button = document.getElementById('csv_button');
 
 var results_table = document.getElementById('results_table');
 var alt_row = false;
@@ -20,6 +21,9 @@ function getResults(e) {
         clearTable();
         for(var i = 0; i < json.length; i++) {
             displayResults(json[i].object, json[i].queue_manager, json[i].host, json[i].host_location, json[i].platform, json[i].environment,
+            json[i].application, json[i].app_id, json[i].object_type, json[i].ip_address
+            );
+            stringToCSV(json[i].object, json[i].queue_manager, json[i].host, json[i].host_location, json[i].platform, json[i].environment,
             json[i].application, json[i].app_id, json[i].object_type
             );
         }
@@ -30,7 +34,7 @@ function getResults(e) {
     });
 }
 
-function displayResults(object, queue_manager, host, host_location, platform, environment, application, app_id, object_type) {
+function displayResults(object, queue_manager, host, host_location, platform, environment, application, app_id, object_type, ip_address) {
     var tr = document.createElement('tr');
 
     var td9 = document.createElement('td');
@@ -38,19 +42,52 @@ function displayResults(object, queue_manager, host, host_location, platform, en
     td9.appendChild(td_text9);
     tr.appendChild(td9);
 
+    var split_object = object.split("$");
+    var target = "";
+    if(split_object.length > 1) {
+        target = split_object[1];
+    }
+    
     var td = document.createElement('td');
-    var td_text = document.createTextNode(object);
-    td.appendChild(td_text);
+    var a3 = document.createElement('a');
+    var a3_text = document.createTextNode(split_object[0]);
+    a3.setAttribute("href", "http://" + ip_address + ":51450/MQ/" + queue_manager + "/" + split_object[0]);
+    a3.setAttribute("target", "_blank");
+    a3.setAttribute("id", "td_link");
+    a3.appendChild(a3_text);
+    td.appendChild(a3);
     tr.appendChild(td);
 
+    var td10 = document.createElement('td');
+    if(target != "") {
+        var a4 = document.createElement('a');
+        var a4_text = document.createTextNode(target);
+        a4.setAttribute("href", "http://" + ip_address + ":51450/MQ/" + queue_manager + "/" + target);
+        a4.setAttribute("target", "_blank");
+        a4.setAttribute("id", "td_link");
+        a4.appendChild(a4_text);
+        td10.appendChild(a4);
+    }
+    tr.appendChild(td10);
+
     var td2 = document.createElement('td');
-    var td_text2 = document.createTextNode(queue_manager);
-    td2.appendChild(td_text2);
+    var a2 = document.createElement('a');
+    var a2_text = document.createTextNode(queue_manager);
+    a2.setAttribute("href", "http://" + ip_address + ":51450/MQ/" + queue_manager);
+    a2.setAttribute("target", "_blank");
+    a2.setAttribute("id", "td_link");
+    a2.appendChild(a2_text);
+    td2.appendChild(a2);
     tr.appendChild(td2);
 
     var td3 = document.createElement('td');
-    var td_text3 = document.createTextNode(host);
-    td3.appendChild(td_text3);
+    var a = document.createElement('a');
+    var a_text = document.createTextNode(host);
+    a.setAttribute("href", "http://" + ip_address + ":51450");
+    a.setAttribute("target", "_blank");
+    a.setAttribute("id", "td_link");
+    a.appendChild(a_text);
+    td3.appendChild(a);
     tr.appendChild(td3);
 
     var td4 = document.createElement('td');
@@ -97,3 +134,42 @@ function clearTable() {
         results_table.removeChild(table_row);
     }
 }
+
+var csv_data = "Object Type,Object,Target,Queue Manager,Host,Location,Platform,Environment,Application,APP ID" + "\n";
+function stringToCSV(object, queue_manager, host, host_location, platform, environment, application, app_id, object_type) {
+    var split_object = object.split("$");
+    var target = "";
+    if(split_object.length > 1) {
+        target = split_object[1];
+    }
+
+    csv_data += object_type + "," 
+    + split_object[0] + "," 
+    + target + "," 
+    + queue_manager + "," 
+    + host + "," 
+    + host_location + "," 
+    + platform + ","
+    + environment + ","
+    + application + ","
+    + app_id + "\n";
+}
+
+function downloadCSV() {
+    const a = document.createElement('a');
+    const myBlob = new Blob([csv_data], {type: "text/csv"});
+    const url = window.URL.createObjectURL(myBlob);
+    a.href = url;
+    a.download = 'results.csv';
+
+    a.style.display = "none";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    window.URL.revokeObjectURL(url);
+    csv_data = "Object Type,Object,Target,Queue Manager,Host,Location,Platform,Environment,Application,APP ID" + "\n";
+}
+
+csv_button.addEventListener('click', function(e) {
+    downloadCSV(e);
+}, false);

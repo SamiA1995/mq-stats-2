@@ -12,9 +12,12 @@
                 <p id = "page_information_text">/ object search</p>
             </div>
             <div id = "navigation_content">
-                <li class = "navigation_item">Dashboard</li>
-                <li class = "navigation_item">MQ Stats</li>
-                <li class = "navigation_item"><a href="mqed.html">MQED</a></li>
+                <li class = "navigation_item"><a href = "object_search.html">Object search</a></li>
+                <li class = "navigation_item"><a href = "queue_manager_search.html">QMGR search</a></li>
+                <li class = "navigation_item"><a href = "host_search.html">Host search</a></li>
+                <li class = "navigation_item">Application search</li>
+                <li class = "navigation_item"><a href = "index.html">TBA</a></li>
+                <li class = "navigation_item">Statistics</li>
             </div>
         </div>
 
@@ -31,12 +34,20 @@
                         <button class="arc-btn-retro" id="search_button">
                             Search
                         </button>
+                        <button class="arc-btn-retro" id="csv_button">
+                            .csv
+                        </button>
                     </div>
                 </div>
                 <div id = "column_1">
                     <div class="coolinput">
                         <label for="input" class="text">Object type:</label>
-                        <input type="text" id="object_type" placeholder="e.g. QLOCAL" name="input" class="input">
+                        <select id = "object_type">
+                            <option></option>
+                            <option>QALIAS</option>
+                            <option>QLOCAL</option>
+                            <option>SVRCONN</option>
+                        </select>
                     </div>
                 </div>
                 <div id = "column_2">
@@ -54,13 +65,22 @@
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Location:</label>
-                        <input type="text" id="host_location" placeholder="e.g. Reigate" name="input" class="input">
+                        <select id = "host_location">
+                            <option></option>
+                            <option>Reigate</option>
+                            <option>St Albans</option>
+                            <option>Tinsley Park</option>
+                        </select>
                     </div>
                 </div>
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Platform:</label>
-                        <input type="text" id="platform" placeholder="e.g. EMB EC" name="input" class="input">
+                        <select id = "platform">
+                            <option></option>
+                            <option>EMB EC</option>
+                            <option>z/OS</option>
+                        </select>
                     </div>
                 </div>
                 <div id = "column_2">
@@ -78,7 +98,12 @@
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Environment:</label>
-                        <input type="text" id="environment" placeholder="e.g. Production" name="input" class="input">
+                        <select id = "environment">
+                            <option></option>
+                            <option>PDN</option>
+                            <option>TEST</option>
+                            <option>DEV</option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -86,14 +111,15 @@
         <div id = "main_content">
             <div id = "table_panel">
                 <table id = "results_table">
-                    <th class = "first_column">Object Type</th>
-                    <th class = "name_column">Name</th>
-                    <th>Queue manager</th>
-                    <th>Host</th>
-                    <th>Location</th>
-                    <th>Platform</th>
-                    <th>Environment</th>
-                    <th>Application</th>
+                    <th class = "first_column" id = "column_width_10">Object Type</th>
+                    <th class = "name_column" id = "column_width_20">Name</th>
+                    <th class = "name_column" id = "column_width_20">Target</th>
+                    <th id = "column_width_10">Queue manager</th>
+                    <th id = "column_width_5">Host</th>
+                    <th id = "column_width_5">Location</th>
+                    <th id = "column_width_10">Platform</th>
+                    <th id = "column_width_5">ENV</th>
+                    <th id = "column_width_10">Application</th>
                     <th id = "border-top-right-radius">APP ID</th>
                 </table>
             </div>

@@ -16,6 +16,7 @@ public class JsonResult {
 			result += ", \"application\":\"" + object_search_results[i][6] + "\"";
 			result += ", \"app_id\":\"" + object_search_results[i][7] + "\"";
 			result += ", \"object_type\":\"" + object_search_results[i][8] + "\"";
+			result += ", \"ip_address\":\"" + object_search_results[i][9] + "\"";
 			result += "},";
 		}
 		if(result.length() > 1) {
@@ -57,6 +58,7 @@ public class JsonResult {
 			result += ", \"host_location\":\"" + queue_manager_search_results[i][2] + "\"";
 			result += ", \"environment\":\"" + queue_manager_search_results[i][3] + "\"";
 			result += ", \"platform\":\"" + queue_manager_search_results[i][4] + "\"";
+			result += ", \"ip_address\":\"" + queue_manager_search_results[i][5] + "\"";
 			result += "},";
 		}
 		if(result.length() > 1) {

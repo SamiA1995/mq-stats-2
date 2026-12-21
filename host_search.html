@@ -12,9 +12,12 @@
                 <p id = "page_information_text">/ host search</p>
             </div>
             <div id = "navigation_content">
-                <li class = "navigation_item">Dashboard</li>
-                <li class = "navigation_item">MQ Stats</li>
-                <li class = "navigation_item"><a href="mqed.html">MQED</a></li>
+                <li class = "navigation_item"><a href = "object_search.html">Object search</a></li>
+                <li class = "navigation_item"><a href = "queue_manager_search.html">QMGR search</a></li>
+                <li class = "navigation_item"><a href = "host_search.html">Host search</a></li>
+                <li class = "navigation_item">Application search</li>
+                <li class = "navigation_item"><a href = "index.html">TBA</a></li>
+                <li class = "navigation_item">Statistics</li>
             </div>
         </div>
 
@@ -31,6 +34,9 @@
                         <button class="arc-btn-retro" id="search_button">
                             Search
                         </button>
+                        <button class="arc-btn-retro" id="csv_button">
+                            .csv
+                        </button>
                     </div>
                 </div>
                 <div id = "column_1">
@@ -42,19 +48,33 @@
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Location:</label>
-                        <input type="text" id="host_location" placeholder="e.g. Reigate" name="input" class="input">
+                        <select id = "host_location">
+                            <option></option>
+                            <option>Reigate</option>
+                            <option>St Albans</option>
+                            <option>Tinsley Park</option>
+                        </select>
                     </div>
                 </div>
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Platform:</label>
-                        <input type="text" id="platform" placeholder="e.g. EMB EC" name="input" class="input">
+                        <select id = "platform">
+                            <option></option>
+                            <option>EMB EC</option>
+                            <option>z/OS</option>
+                        </select>
                     </div>
                 </div>
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Environment:</label>
-                        <input type="text" id="environment" placeholder="e.g. Production" name="input" class="input">
+                        <select id = "environment">
+                            <option></option>
+                            <option>PDN</option>
+                            <option>TEST</option>
+                            <option>DEV</option>
+                        </select>
                     </div>
                 </div>
             </div>

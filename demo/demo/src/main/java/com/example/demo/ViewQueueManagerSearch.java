@@ -59,7 +59,7 @@ public class ViewQueueManagerSearch {
 		ArrayList<String> queue_manager_search_query = new ArrayList();
 		queue_manager_search_query.add(sql_select);
 		ArrayList<String> queue_manager_search_result_arraylist = PostgresqlConnector.runQueueManagerSearchSelectQueries(queue_manager_search_query);
-		String[][] queue_manager_search_results = new String[queue_manager_search_result_arraylist.size()][5];
+		String[][] queue_manager_search_results = new String[queue_manager_search_result_arraylist.size()][6];
 		for(int i = 0; i < queue_manager_search_result_arraylist.size(); i++) {
 			String[] split_result = queue_manager_search_result_arraylist.get(i).split(",");
 			queue_manager_search_results[i][0] = split_result[0];
@@ -67,6 +67,7 @@ public class ViewQueueManagerSearch {
 			queue_manager_search_results[i][2] = split_result[2];
 			queue_manager_search_results[i][3] = split_result[3];
 			queue_manager_search_results[i][4] = split_result[4];
+			queue_manager_search_results[i][5] = split_result[5];
 		}
 		return queue_manager_search_results;
 	}
