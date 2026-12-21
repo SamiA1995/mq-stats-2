@@ -105,7 +105,7 @@ function downloadCSV() {
     a.click();
     a.remove();
     window.URL.revokeObjectURL(url);
-    csv_data = "Object Type,Object,Target,Queue Manager,Host,Location,Platform,Environment,Application,APP ID" + "\n";
+    csv_data = "Queue Manager,Host,Location,Environment,Platform" + "\n";
 }
 
 csv_button.addEventListener('click', function(e) {

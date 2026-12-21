@@ -1,0 +1,79 @@
+<html>
+    <head>
+        <title>Application search</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="input.css">
+    </head>
+    <body>
+        
+        <div id = "page_information">
+            <div id = page_information_content>
+                <p id = "page_information_text_heading">MQED</p>
+                <p id = "page_information_text">/ application search</p>
+            </div>
+            <div id = "navigation_content">
+                <li class = "navigation_item"><a href = "object_search.html">Object search</a></li>
+                <li class = "navigation_item"><a href = "queue_manager_search.html">QMGR search</a></li>
+                <li class = "navigation_item"><a href = "host_search.html">Host search</a></li>
+                <li class = "navigation_item"><a href = "application_search.html">Application search</a></li>
+                <li class = "navigation_item"><a href = "index.html">TBA</a></li>
+                <li class = "navigation_item">Statistics</li>
+            </div>
+        </div>
+
+        <div id = "search">
+            <div id = "search_panel">
+                <div id = "row_1">
+                    <div id = "row_1_column_1">
+                        <div class="coolinput">
+                            <label for="input" class="text">Application:</label>
+                            <input type="text" id="application" placeholder="e.g. Flowmanage" class="input">
+                        </div>
+                    </div>
+                    <div id = "row_1_column_2">
+                        <button class="arc-btn-retro" id="search_button">
+                            Search
+                        </button>
+                        <button class="arc-btn-retro" id="csv_button">
+                            .csv
+                        </button>
+                    </div>
+                </div>
+                <div id = "column_1">
+                    <div class="coolinput">
+                        <label for="input" class="text">APP ID:</label>
+                        <input type="text" id="app_id" placeholder="e.g. APP01019" name="input" class="input">
+                    </div>
+                </div>
+                <div id = "column_2">
+                    <div class="coolinput">
+                        <label for="input" class="text">Line of Business:</label>
+                        <select id = "line_of_business">
+                            <option></option>
+                            <option>Openreach</option>
+                            <option>Business</option>
+                            <option>Consumer</option>
+                            <option>Digital</option>
+                            <option>Technology</option>
+                            <option>International</option>
+                            <option>Networks</option>
+                            <option>Corporate Units</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id = "main_content">
+            <div id = "table_panel">
+                <table id = "results_table">
+                    <th class = "first_column">Application</th>
+                    <th>APP ID</th>
+                    <th>Line of Business</th>
+                    <th id = "border-top-right-radius">Component name</th>
+                </table>
+            </div>
+        </div>
+    </body>
+    <script src="application_search.js"></script>
+    <script src="jquery.js"></script>
+</html>

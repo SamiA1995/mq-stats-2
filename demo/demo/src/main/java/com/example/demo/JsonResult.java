@@ -68,6 +68,25 @@ public class JsonResult {
 		return result;
 	}
 	
+	public static String createApplicationJsonResult(String[][] application_search_results) {
+		String result = "[";
+		for(int i = 0; i < application_search_results.length; i++) {
+			if(application_search_results[i][0] == "skip") {
+				continue;
+			}
+			result += "{\"name\":\"" + application_search_results[i][0] + "\"";
+			result += ", \"app_id\":\"" + application_search_results[i][1] + "\"";
+			result += ", \"component_name\":\"" + application_search_results[i][2] + "\"";
+			result += ", \"line_of_business\":\"" + application_search_results[i][3] + "\"";
+			result += "},";
+		}
+		if(result.length() > 1) {
+			result = result.substring(0, result.length()-1);
+		}
+		result += "]";
+		return result;
+	}
+	
 	public static String cleanJson(String result) {
 		if(result.length() == 0) {
 			result = "[]";

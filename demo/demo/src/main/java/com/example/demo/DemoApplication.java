@@ -79,6 +79,20 @@ public class DemoApplication {
 		return queue_manager_search_results;
     }
     
+    @GetMapping("/applicationSearch")
+    public String applicationSearch(@RequestParam(value = "application", defaultValue = "") String application,
+							@RequestParam(value = "app_id", defaultValue = "") String app_id,
+							@RequestParam(value = "line_of_business", defaultValue = "") String line_of_business) throws SQLException {
+    	String[] application_search_params = new String[3];
+    	application_search_params[0] = application;
+    	application_search_params[1] = app_id;
+    	application_search_params[2] = line_of_business;
+    	
+    	String application_search_results = ViewApplicationSearch.applicationSearch(application_search_params);
+		
+		return application_search_results;
+    }
+    
     @GetMapping("/objectSearchOld")
     public String objectSearchOld(@RequestParam(value = "object", defaultValue = "") String object, 
 							@RequestParam(value = "queue_manager", defaultValue = "") String queue_manager,
