@@ -10,6 +10,13 @@ var object_type = document.getElementById('object_type');
 var search_button = document.getElementById('search_button');
 var csv_button = document.getElementById('csv_button');
 
+var object_dl = document.getElementById('object_dl');
+var queue_manager_dl = document.getElementById('queue_manager_dl');
+var host_dl = document.getElementById('host_dl');
+var application_dl = document.getElementById('application_dl');
+var app_id_dl = document.getElementById('app_id_dl');
+const auto_prompts = [];
+
 var results_table = document.getElementById('results_table');
 var alt_row = false;
 
@@ -42,7 +49,7 @@ function displayResults(object, queue_manager, host, host_location, platform, en
     td9.appendChild(td_text9);
     tr.appendChild(td9);
 
-    var split_object = object.split("$");
+    var split_object = object.split(" ");
     var target = "";
     if(split_object.length > 1) {
         target = split_object[1];
@@ -137,7 +144,7 @@ function clearTable() {
 
 var csv_data = "Object Type,Object,Target,Queue Manager,Host,Location,Platform,Environment,Application,APP ID" + "\n";
 function stringToCSV(object, queue_manager, host, host_location, platform, environment, application, app_id, object_type) {
-    var split_object = object.split("$");
+    var split_object = object.split(" ");
     var target = "";
     if(split_object.length > 1) {
         target = split_object[1];
@@ -173,3 +180,93 @@ function downloadCSV() {
 csv_button.addEventListener('click', function(e) {
     downloadCSV(e);
 }, false);
+
+object.addEventListener('keyup', function(e) {
+    $.getJSON( "http://localhost:8080/autoPrompt", { search: object.value, search_type: "object_search" } )
+    .done(function( json ) {
+        for(var i = 0; i < json.length; i++) {
+            auto_prompts[i] = json[i].result;
+        }
+        addOptions(auto_prompts, object_dl);
+    })
+    .fail(function( jqxhr, textStatus, error ) {
+        var err = textStatus + ", " + error;
+        console.log( "Request Failed: " + err );
+    });
+}, false);
+
+queue_manager.addEventListener('keyup', function(e) {
+    $.getJSON( "http://localhost:8080/autoPrompt", { search: queue_manager.value, search_type: "queue_manager_search" } )
+    .done(function( json ) {
+        for(var i = 0; i < json.length; i++) {
+            auto_prompts[i] = json[i].result;
+        }
+        addOptions(auto_prompts, queue_manager_dl);
+    })
+    .fail(function( jqxhr, textStatus, error ) {
+        var err = textStatus + ", " + error;
+        console.log( "Request Failed: " + err );
+    });
+}, false);
+
+host.addEventListener('keyup', function(e) {
+    $.getJSON( "http://localhost:8080/autoPrompt", { search: host.value, search_type: "host_search" } )
+    .done(function( json ) {
+        for(var i = 0; i < json.length; i++) {
+            auto_prompts[i] = json[i].result;
+        }
+        addOptions(auto_prompts, host_dl);
+    })
+    .fail(function( jqxhr, textStatus, error ) {
+        var err = textStatus + ", " + error;
+        console.log( "Request Failed: " + err );
+    });
+}, false);
+
+application.addEventListener('keyup', function(e) {
+    $.getJSON( "http://localhost:8080/autoPrompt", { search: application.value, search_type: "application_search" } )
+    .done(function( json ) {
+        for(var i = 0; i < json.length; i++) {
+            auto_prompts[i] = json[i].result;
+        }
+        addOptions(auto_prompts, application_dl);
+    })
+    .fail(function( jqxhr, textStatus, error ) {
+        var err = textStatus + ", " + error;
+        console.log( "Request Failed: " + err );
+    });
+}, false);
+
+app_id.addEventListener('keyup', function(e) {
+    $.getJSON( "http://localhost:8080/autoPrompt", { search: app_id.value, search_type: "app_id_search" } )
+    .done(function( json ) {
+        for(var i = 0; i < json.length; i++) {
+            auto_prompts[i] = json[i].result;
+        }
+        addOptions(auto_prompts, app_id_dl);
+    })
+    .fail(function( jqxhr, textStatus, error ) {
+        var err = textStatus + ", " + error;
+        console.log( "Request Failed: " + err );
+    });
+}, false);
+
+function addOptions(auto_prompts, dl) {
+    clearOptions(dl);
+
+    for(var i = 0; i < auto_prompts.length; i++) {
+        var option = document.createElement('option');
+        var option_text = document.createTextNode(auto_prompts[i]);
+        option.appendChild(option_text);
+        dl.appendChild(option);
+    }
+}
+
+function clearOptions(dl) {
+    const auto_prompts = [];
+    var count = dl.childElementCount;
+    for(var i = 0; i < count; i++) {
+        var option = dl.firstChild;
+        dl.removeChild(option);
+    }
+}

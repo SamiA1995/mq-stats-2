@@ -6,6 +6,10 @@ var environment = document.getElementById('environment');
 var search_button = document.getElementById('search_button');
 var csv_button = document.getElementById('csv_button');
 
+var host_dl = document.getElementById('host_dl');
+var ip_address_dl = document.getElementById('ip_address_dl');
+const auto_prompts = [];
+
 var results_table = document.getElementById('results_table');
 var alt_row = false;
 
@@ -115,3 +119,51 @@ function downloadCSV() {
 csv_button.addEventListener('click', function(e) {
     downloadCSV(e);
 }, false);
+
+host.addEventListener('keyup', function(e) {
+    $.getJSON( "http://localhost:8080/autoPrompt", { search: host.value, search_type: "host_search" } )
+    .done(function( json ) {
+        for(var i = 0; i < json.length; i++) {
+            auto_prompts[i] = json[i].result;
+        }
+        addOptions(auto_prompts, host_dl);
+    })
+    .fail(function( jqxhr, textStatus, error ) {
+        var err = textStatus + ", " + error;
+        console.log( "Request Failed: " + err );
+    });
+}, false);
+
+ip_address.addEventListener('keyup', function(e) {
+    $.getJSON( "http://localhost:8080/autoPrompt", { search: ip_address.value, search_type: "ip_search" } )
+    .done(function( json ) {
+        for(var i = 0; i < json.length; i++) {
+            auto_prompts[i] = json[i].result;
+        }
+        addOptions(auto_prompts, ip_address_dl);
+    })
+    .fail(function( jqxhr, textStatus, error ) {
+        var err = textStatus + ", " + error;
+        console.log( "Request Failed: " + err );
+    });
+}, false);
+
+function addOptions(auto_prompts, dl) {
+    clearOptions(dl);
+
+    for(var i = 0; i < auto_prompts.length; i++) {
+        var option = document.createElement('option');
+        var option_text = document.createTextNode(auto_prompts[i]);
+        option.appendChild(option_text);
+        dl.appendChild(option);
+    }
+}
+
+function clearOptions(dl) {
+    const auto_prompts = [];
+    var count = dl.childElementCount;
+    for(var i = 0; i < count; i++) {
+        var option = dl.firstChild;
+        dl.removeChild(option);
+    }
+}

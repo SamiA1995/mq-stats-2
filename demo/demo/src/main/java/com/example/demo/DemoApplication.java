@@ -93,6 +93,13 @@ public class DemoApplication {
 		return application_search_results;
     }
     
+    @GetMapping("/autoPrompt")
+    public String objectSearch(@RequestParam(value = "search", defaultValue = "") String search,
+    		@RequestParam(value = "search_type", defaultValue = "") String search_type) throws SQLException {
+    	String auto_prompt_results = AutoPrompt.searchAutoPrompt(search, search_type);
+		return auto_prompt_results;
+    }
+    
     @GetMapping("/objectSearchOld")
     public String objectSearchOld(@RequestParam(value = "object", defaultValue = "") String object, 
 							@RequestParam(value = "queue_manager", defaultValue = "") String queue_manager,

@@ -260,3 +260,11 @@ option {
     margin-left: 10px;
     width: 50px;
 }
+
+input::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+
+option {
+    width: 400px;
+}

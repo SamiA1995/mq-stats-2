@@ -27,7 +27,9 @@
                     <div id = "row_1_column_1">
                         <div class="coolinput">
                             <label for="input" class="text">Object name:</label>
-                            <input type="text" id="object" placeholder="e.g. BT.CL.TEST.01" class="input">
+                            <input type="text" id="object" placeholder="e.g. BT.CL.TEST.01" class="input" list="object_dl">
+                            <datalist id = "object_dl">
+                            </datalist>
                         </div>
                     </div>
                     <div id = "row_1_column_2">
@@ -44,22 +46,32 @@
                         <label for="input" class="text">Object type:</label>
                         <select id = "object_type">
                             <option></option>
+                            <option>CLUSRCVR</option>
+                            <option>CLUSSDR</option>
+                            <option>RCVR</option>
+                            <option>SDR</option>
+                            <option>SVR</option>
+                            <option>SVRCONN</option>
                             <option>QALIAS</option>
                             <option>QLOCAL</option>
-                            <option>SVRCONN</option>
+                            <option>QREMOTE</option>
                         </select>
                     </div>
                 </div>
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Queue manager:</label>
-                        <input type="text" id="queue_manager" placeholder="e.g. BT.QM.EMBC03D1" name="input" class="input">
+                        <input type="text" id="queue_manager" placeholder="e.g. BT.QM.EMBC03D1" name="input" class="input" list="queue_manager_dl">
+                        <datalist id = "queue_manager_dl">
+                        </datalist>
                     </div>
                 </div>
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Hostname:</label>
-                        <input type="text" id="host" placeholder="e.g. blp02752086" name="input" class="input">
+                        <input type="text" id="host" placeholder="e.g. blp02752086" name="input" class="input" list="host_dl">
+                        <datalist id = "host_dl">
+                        </datalist>
                     </div>
                 </div>
                 <div id = "column_2">
@@ -86,13 +98,17 @@
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">Application:</label></label>
-                        <input type="text" id="application" placeholder="e.g. Flowmanage" name="input" class="input">
+                        <input type="text" id="application" placeholder="e.g. Flowmanage" name="input" class="input" list="application_dl">
+                        <datalist id = "application_dl">
+                        </datalist>
                     </div>
                 </div>
                 <div id = "column_2">
                     <div class="coolinput">
                         <label for="input" class="text">APP ID:</label>
-                        <input type="text" id="app_id" placeholder="e.g. APP02752" name="input" class="input">
+                        <input type="text" id="app_id" placeholder="e.g. APP02752" name="input" class="input" list="app_id_dl">
+                        <datalist id = "app_id_dl">
+                        </datalist>
                     </div>
                 </div>
                 <div id = "column_2">
