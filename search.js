@@ -44,14 +44,19 @@ function getResults(e) {
 function displayResults(object, queue_manager, host, host_location, platform, environment, application, app_id, object_type, ip_address) {
     var tr = document.createElement('tr');
 
-    var td9 = document.createElement('td');
-    var td_text9 = document.createTextNode(object_type);
-    td9.appendChild(td_text9);
-    tr.appendChild(td9);
+    var td2 = document.createElement('td');
+    var a2 = document.createElement('a');
+    var a2_text = document.createTextNode(queue_manager);
+    a2.setAttribute("href", "http://" + ip_address + ":51450/MQ/" + queue_manager);
+    a2.setAttribute("target", "_blank");
+    a2.setAttribute("id", "td_link");
+    a2.appendChild(a2_text);
+    td2.appendChild(a2);
+    tr.appendChild(td2);
 
     var split_object = object.split(" ");
     var target = "";
-    if(split_object.length > 1) {
+    if(split_object.length > 1 && split_object[0].substring(0,5) == "ALIAS") {
         target = split_object[1];
     }
     
@@ -65,6 +70,11 @@ function displayResults(object, queue_manager, host, host_location, platform, en
     td.appendChild(a3);
     tr.appendChild(td);
 
+    var td9 = document.createElement('td');
+    var td_text9 = document.createTextNode(object_type);
+    td9.appendChild(td_text9);
+    tr.appendChild(td9);
+
     var td10 = document.createElement('td');
     if(target != "") {
         var a4 = document.createElement('a');
@@ -77,15 +87,60 @@ function displayResults(object, queue_manager, host, host_location, platform, en
     }
     tr.appendChild(td10);
 
-    var td2 = document.createElement('td');
-    var a2 = document.createElement('a');
-    var a2_text = document.createTextNode(queue_manager);
-    a2.setAttribute("href", "http://" + ip_address + ":51450/MQ/" + queue_manager);
-    a2.setAttribute("target", "_blank");
-    a2.setAttribute("id", "td_link");
-    a2.appendChild(a2_text);
-    td2.appendChild(a2);
-    tr.appendChild(td2);
+    var td6 = document.createElement('td');
+    var td_text6 = document.createTextNode(environment);
+    td6.appendChild(td_text6);
+    tr.appendChild(td6);
+
+    var td5 = document.createElement('td');
+    var td_text5 = document.createTextNode(platform);
+    td5.appendChild(td_text5);
+    tr.appendChild(td5);
+
+    var cluster = "";
+    if(split_object[0].substring(0,5) != "BT.CL") {
+        var td11 = document.createElement('td');
+        var td_text11 = document.createTextNode('-');
+        td11.appendChild(td_text11);
+        tr.appendChild(td11);
+
+        var td12 = document.createElement('td');
+        var td_text12 = document.createTextNode('-');
+        td12.appendChild(td_text12);
+        tr.appendChild(td12);
+    } else {
+        if(split_object.length > 1) {
+            var td11 = document.createElement('td');
+            var td_text11 = document.createTextNode(split_object[1]);
+            td11.appendChild(td_text11);
+            tr.appendChild(td11);
+
+            var td12 = document.createElement('td');
+            var td_text12 = document.createTextNode('-');
+            td12.appendChild(td_text12);
+            tr.appendChild(td12);
+        } else {
+            var td11 = document.createElement('td');
+            var td_text11 = document.createTextNode('-');
+            td11.appendChild(td_text11);
+            tr.appendChild(td11);
+
+            var td12 = document.createElement('td');
+            var td_text12 = document.createTextNode(split_object[0].substring(0, 14));
+            td12.appendChild(td_text12);
+            tr.appendChild(td12);
+        }
+    }
+
+    var td8 = document.createElement('td');
+    var td_text8 = document.createTextNode(app_id);
+    td8.appendChild(td_text8);
+    tr.appendChild(td8);
+
+    var td7 = document.createElement('td');
+    var td_text7 = document.createTextNode(application);
+    td7.appendChild(td_text7);
+    tr.appendChild(td7);
 
     var td3 = document.createElement('td');
     var a = document.createElement('a');
@@ -102,25 +157,6 @@ function displayResults(object, queue_manager, host, host_location, platform, en
     td4.appendChild(td_text4);
     tr.appendChild(td4);
 
-    var td5 = document.createElement('td');
-    var td_text5 = document.createTextNode(platform);
-    td5.appendChild(td_text5);
-    tr.appendChild(td5);
-
-    var td6 = document.createElement('td');
-    var td_text6 = document.createTextNode(environment);
-    td6.appendChild(td_text6);
-    tr.appendChild(td6);
-
-    var td7 = document.createElement('td');
-    var td_text7 = document.createTextNode(application);
-    td7.appendChild(td_text7);
-    tr.appendChild(td7);
-
-    var td8 = document.createElement('td');
-    var td_text8 = document.createTextNode(app_id);
-    td8.appendChild(td_text8);
-    tr.appendChild(td8);
 
     if(alt_row) {
         tr.classList.add("alt_row");

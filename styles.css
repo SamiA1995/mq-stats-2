@@ -33,6 +33,7 @@ body {
     padding-top: 15px;
     height: 40px;
     width: 100%;
+    min-width: 1600px;
 }
 
 #page_information_text_heading {
@@ -57,6 +58,7 @@ body {
 
 #search {
     width: 100%;
+    min-width: 1600px;
     margin-top: 55px;
     top: 1;
     height: 180px;
@@ -138,29 +140,32 @@ th {
     padding: 2px;
 }
 
-.name_column {
-    min-width: 300px;
-}
-
 .first_column {
     border-top-left-radius: 12px;
     padding-left: 10px;
 }
 
+#column_width_3 {
+    width: 3%;
+    min-width: 30px;
+}
+
 #column_width_5 {
     width: 5%;
+    min-width: 50px;
 }
 
 #column_width_10 {
     width: 10%;
+    min-width: 100px;
 }
 
 #column_width_20 {
     width: 20%;
+    min-width: 200px;
 }
 
-
-#border-top-right-radius {
+.last_column {
     border-top-right-radius: 12px;
     width: 5%;
 }
