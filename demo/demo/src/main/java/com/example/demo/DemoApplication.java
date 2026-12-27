@@ -101,6 +101,11 @@ public class DemoApplication {
 		return auto_prompt_results;
     }
     
+    @GetMapping("/test")
+    public String objectSearch(@RequestParam(value = "search", defaultValue = "") String search) throws SQLException {
+		return "what's up";
+    }
+    
     @GetMapping("/objectSearchOld")
     public String objectSearchOld(@RequestParam(value = "object", defaultValue = "") String object, 
 							@RequestParam(value = "queue_manager", defaultValue = "") String queue_manager,
