@@ -14,7 +14,7 @@ var results_table = document.getElementById('results_table');
 var alt_row = false;
 
 function getResults(e) {
-    $.getJSON( "http://localhost:8080/hostSearch", { host: host.value, host_location: host_location.value, platform: platform.value, ip_address: ip_address.value,
+    $.getJSON( "http://localhost:8090/hostSearch", { host: host.value, host_location: host_location.value, platform: platform.value, ip_address: ip_address.value,
         environment: environment.value } )
     .done(function( json ) {
         clearTable();
@@ -121,7 +121,7 @@ csv_button.addEventListener('click', function(e) {
 }, false);
 
 host.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: host.value, search_type: "host_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: host.value, search_type: "host_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;
@@ -135,7 +135,7 @@ host.addEventListener('keyup', function(e) {
 }, false);
 
 ip_address.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: ip_address.value, search_type: "ip_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: ip_address.value, search_type: "ip_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;

@@ -13,7 +13,7 @@ var results_table = document.getElementById('results_table');
 var alt_row = false;
 
 function getResults(e) {
-    $.getJSON( "http://localhost:8080/queueManagerSearch", { queue_manager: queue_manager.value, host_name: host_name.value, host_location: host_location.value, environment: environment.value,
+    $.getJSON( "http://localhost:8090/queueManagerSearch", { queue_manager: queue_manager.value, host_name: host_name.value, host_location: host_location.value, environment: environment.value,
         platform: platform.value } )
     .done(function( json ) {
         clearTable();
@@ -117,7 +117,7 @@ csv_button.addEventListener('click', function(e) {
 }, false);
 
 queue_manager.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: queue_manager.value, search_type: "queue_manager_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: queue_manager.value, search_type: "queue_manager_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;
@@ -131,7 +131,7 @@ queue_manager.addEventListener('keyup', function(e) {
 }, false);
 
 host_name.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: host_name.value, search_type: "host_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: host_name.value, search_type: "host_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;

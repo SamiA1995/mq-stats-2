@@ -21,7 +21,7 @@ var results_table = document.getElementById('results_table');
 var alt_row = false;
 
 function getResults(e) {
-    $.getJSON( "http://localhost:8080/objectSearch", { object: object.value, queue_manager: queue_manager.value, host: host.value, 
+    $.getJSON( "http://localhost:8090/objectSearch", { object: object.value, queue_manager: queue_manager.value, host: host.value, 
         host_location: host_location.value, platform: platform.value, environment: environment.value, application: application.value,
         app_id: app_id.value, object_type: object_type.value } )
     .done(function( json ) {
@@ -218,7 +218,7 @@ csv_button.addEventListener('click', function(e) {
 }, false);
 
 object.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: object.value, search_type: "object_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: object.value, search_type: "object_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;
@@ -232,7 +232,7 @@ object.addEventListener('keyup', function(e) {
 }, false);
 
 queue_manager.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: queue_manager.value, search_type: "queue_manager_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: queue_manager.value, search_type: "queue_manager_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;
@@ -246,7 +246,7 @@ queue_manager.addEventListener('keyup', function(e) {
 }, false);
 
 host.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: host.value, search_type: "host_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: host.value, search_type: "host_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;
@@ -260,7 +260,7 @@ host.addEventListener('keyup', function(e) {
 }, false);
 
 application.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: application.value, search_type: "application_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: application.value, search_type: "application_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;
@@ -274,7 +274,7 @@ application.addEventListener('keyup', function(e) {
 }, false);
 
 app_id.addEventListener('keyup', function(e) {
-    $.getJSON( "http://localhost:8080/autoPrompt", { search: app_id.value, search_type: "app_id_search" } )
+    $.getJSON( "http://localhost:8090/autoPrompt", { search: app_id.value, search_type: "app_id_search" } )
     .done(function( json ) {
         for(var i = 0; i < json.length; i++) {
             auto_prompts[i] = json[i].result;
